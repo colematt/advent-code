@@ -75,13 +75,13 @@ def dijkstra(orbits, start='COM',directed=True):
     return distances
 
 
-def solveA(data:str) -> int:
+def solveA(data:str) -> float:
     orbits = [tuple(line.rstrip().split(')')) for line in data.splitlines()]
     distances = dijkstra(orbits,start='COM',directed=True)
     return sum(distances[d] for d in distances)
 
 
-def solveB(data:str) -> int:
+def solveB(data:str) -> float:
     orbits = [tuple(line.rstrip().split(')')) for line in data.splitlines()]
     distances = dijkstra(orbits,start='YOU',directed=False)
     return distances['SAN']-2
