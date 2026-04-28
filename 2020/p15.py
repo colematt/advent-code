@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 
 import collections
+from aocd import data, submit
 
 def game(opening):
 	"""
@@ -63,18 +64,18 @@ def test():
 		pass
 	
 def main():
-	opening = [8,11,0,19,1,2]
+	opening = [int(n) for n in data.split(',')]
 	
 	#### PART 1 ####
 	gg = game(opening)
 	for _ in range(1,2020):
 		next(gg)
-	print(next(gg))
+	submit(str(next(gg)), part='a')
 	
 	#### PART 2 ####
 	for _ in range(2021,30000000):
 		next(gg)
-	print(next(gg))
+	submit(str(next(gg)), part='b')
 
 if __name__ == '__main__':
 	test()
