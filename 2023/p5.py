@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 
-from webbrowser import get
 from aocd import data,submit
 from icecream import ic
 from itertools import batched, chain
@@ -173,9 +172,36 @@ def solveA(data:str) -> int | float:
     return minseed
 
 
+def solveB(data:str) -> int | float:
+    # Parse input sections for seeds and mappings
+    sections = [section for section in data.split("\n\n")]
+    ranges = batched(tuple(int(seed) for seed in sections[0].split(":")[1].strip().split()), 2)
+    seeds = list(chain(*[range(start,start+sz) for start,sz in ranges]))
+    ic(seeds)
+    mappings = [[tuple(map(int,lines.split())) 
+                 for lines in mapping.splitlines()[1:]] 
+                 for mapping in sections[1:]]
+    minseed = inf
+    
+    # Perform translation
+    for seed in seeds:
+        for mapping in mappings:
+            for rtup in mapping:
+                dst, src, sz = rtup
+                if seed in range(src,src+sz):
+                    offset = seed - src
+                    seed = dst + offset
+                    mapped = True
+                    break
+        if seed < minseed:
+            minseed = seed
+    return minseed
+
+
 if __name__ == "__main__":
     assert naiveA(testdata) == 35
     assert solveA(testdata) == 35
     submit(str(solveA(data)), part='a')
-
+    assert solveB(testdata) == 46
+    submit(str(solveB(data)), part='b')
     
